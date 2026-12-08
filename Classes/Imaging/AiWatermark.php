@@ -118,7 +118,19 @@ final class AiWatermark implements LoggerAwareInterface
         // true = writable copy. For a processed file that "uses the original file"
         // (nothing to scale/crop, so core points it at the original) this hands back a
         // copy, never the original itself - so compositing onto it is safe either way.
-        $sourceForProcessing = $processedFile->getForLocalProcessing(true);
+        //
+        // If the original is missing (e.g. an unsynced fileadmin), core has already
+        // fallen back to "uses the original file" without throwing; the copy here would
+        // fail and turn a broken image into a broken page, so skip the badge instead.
+        try {
+            $sourceForProcessing = $processedFile->getForLocalProcessing(true);
+        } catch (\RuntimeException $e) {
+            $this->logger?->warning('Could not read {file} to composite the AI watermark.', [
+                'file' => $sourceFile->getIdentifier(),
+                'exception' => $e,
+            ]);
+            return;
+        }
         $imageInfo = GeneralUtility::makeInstance(ImageInfo::class, $sourceForProcessing);
         $width = $imageInfo->getWidth();
         if ($width < self::MIN_IMAGE_WIDTH) {

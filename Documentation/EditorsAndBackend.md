@@ -12,11 +12,21 @@ tab with two things to fill in:
 Whenever a flagged record is edited again, the review is cleared automatically,
 so changed content always gets a fresh pair of eyes before it counts as checked.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Images/backend-ai-metadata-tab-dark.png">
+  <img src="Images/backend-ai-metadata-tab.png" alt="The edit form of the content element &quot;Spring Opening Hours&quot; with the tab &quot;AI Metadata&quot; open: the select &quot;AI origin&quot; set to &quot;AI created&quot;, the toggle &quot;Reviewed&quot;, still off and marked &quot;Not reviewed&quot;, and the explanations of both fields.">
+</picture>
+
 **For everyone working in the backend**, flagged records are easy to spot: an
 "AI" marker with the review status appears in the List module, the Filelist and
 the Page module (for the page itself and for each content element). A dedicated
 "AI Label" backend module lists every flagged record across the whole site, so
 you can see at a glance what still needs reviewing.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Images/backend-module-overview-dark.png">
+  <img src="Images/backend-module-overview.png" alt="The backend module &quot;AI Label&quot;: counters for flagged, AI created, AI modified and not yet reviewed records, filters, and a table of every flagged page, content element and file with its AI origin and review status.">
+</picture>
 
 If a flagged file is later replaced or overwritten, editors get a reminder to
 check whether the stored AI origin still fits - the old classification was made

@@ -4,6 +4,8 @@ This extension renders a small AI-origin marker on every content element that is
 flagged (`tx_ailabel_origin` = "AI created" or "AI modified") and not yet
 reviewed, once its TypoScript is included in your project:
 
+![A text element in the frontend with the heading "Spring Opening Hours"; below it, right-aligned, the marker "AI generated".](Images/frontend-content-element.png)
+
 **Site-Set-based projects** (TYPO3 v13.4+): add `b13/ai-label` to your own
 Site Set's `dependencies` in `config.yaml` (for discoverability/settings
 merging), **and** explicitly `@import` its TypoScript in your own Set's

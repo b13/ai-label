@@ -18,6 +18,8 @@ downloaded, hotlinked or shared. It works by overriding
 positioned by the same CSS custom properties as everywhere else (override
 `--ai-label-image-inset` to move it). Only flagged images get the wrapper.
 
+![A text-and-media element in the frontend, "A Fresh Look for the Showroom": the image is flagged as AI generated in its file metadata, so the marker "AI generated" sits on its bottom right corner (image marker mode "overlay").](Images/frontend-image-overlay.png)
+
 > **This only reaches images that `fluid_styled_content` itself renders.** A
 > sitepackage with its own media templates - which is most themes - never calls
 > that partial, so nothing appears. Such projects should render the marker in

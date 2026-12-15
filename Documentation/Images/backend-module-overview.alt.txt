@@ -1,0 +1,1 @@
+The backend module "AI Label": counters for flagged, AI created, AI modified and not yet reviewed records, filters, and a table of every flagged page, content element and file with its AI origin and review status.

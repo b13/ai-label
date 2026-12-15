@@ -1,0 +1,1 @@
+A text element in the frontend with the heading "Spring Opening Hours"; below it, right-aligned, the marker "AI generated".

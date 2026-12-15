@@ -1,0 +1,1 @@
+A text-and-media element in the frontend, "A Fresh Look for the Showroom": the image is flagged as AI generated in its file metadata, so the marker "AI generated" sits on its bottom right corner (image marker mode "overlay").

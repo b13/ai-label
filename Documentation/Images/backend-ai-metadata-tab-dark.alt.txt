@@ -1,0 +1,1 @@
+The edit form of the content element "Spring Opening Hours" with the tab "AI Metadata" open: the select "AI origin" set to "AI created", the toggle "Reviewed", still off and marked "Not reviewed", and the explanations of both fields.

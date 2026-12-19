@@ -43,18 +43,24 @@ final class AddAiMetaFieldsToTca
         foreach ($this->applicableTablesProvider->getApplicableTables() as $tableName) {
             $tableConfig = $tca[$tableName];
 
-            // type=user (not type=select) so DefaultTcaSchema never auto-creates a real
+            // type=none (not type=select) so DefaultTcaSchema never auto-creates a real
             // database column for this - VirtualSelectElement renders it exactly like a
             // normal selectSingle field. 'items' is already in the plain shape
             // SelectSingleElement::render() reads directly - TcaSelectItems (the core
             // provider that normally resolves 'items') only runs for type=select, so it
             // never touches this field.
+            //
+            // type=none and not type=user: the core never offers type=none fields in the
+            // list module's column selector and never adds them to its SELECT
+            // (BackendUtility::getAllowedFieldsForTable()). A type=user field shows up
+            // there, and ticking it crashes the list with "Unknown column", since this
+            // field has no database column. FormEngine still renders the renderType.
             $tca[$tableName]['columns']['tx_ailabel_origin'] = [
                 'label' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.ai_origin',
                 'description' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.ai_origin.description',
                 'onChange' => 'reload',
                 'config' => [
-                    'type' => 'user',
+                    'type' => 'none',
                     'renderType' => 'aiLabelVirtualSelect',
                     'items' => [
                         ['label' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.ai_origin.human', 'value' => AiOrigin::Human->value],
@@ -68,7 +74,7 @@ final class AddAiMetaFieldsToTca
                 'label' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.reviewed',
                 'description' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.reviewed.description',
                 'config' => [
-                    'type' => 'user',
+                    'type' => 'none',
                     'renderType' => 'aiLabelVirtualCheckbox',
                 ],
                 'displayCond' => 'FIELD:tx_ailabel_origin:!=:' . AiOrigin::Human->value,

@@ -16,8 +16,8 @@ use B13\AiLabel\Domain\Model\AiMetadata;
 use B13\AiLabel\Service\AiMetadataBadgeFactory;
 use TYPO3\CMS\Backend\Form\Element\CheckboxToggleElement;
 
-// TCA type=user delegating to core's checkboxToggle rendering. DefaultTcaSchema only
-// auto-creates a database column for TCA type=check fields, never for type=user -
+// TCA type=none delegating to core's checkboxToggle rendering. DefaultTcaSchema only
+// auto-creates a database column for TCA type=check fields, never for type=none -
 // so this renders exactly like a normal checkbox toggle without ever gaining a real
 // column. AiMetaDataHandlerHook folds the submitted value into tx_ailabel_metadata
 // instead. $this->nodeFactory is inherited from AbstractFormElement (injectNodeFactory()).

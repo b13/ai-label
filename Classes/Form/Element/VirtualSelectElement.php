@@ -14,9 +14,9 @@ namespace B13\AiLabel\Form\Element;
 
 use TYPO3\CMS\Backend\Form\Element\SelectSingleElement;
 
-// TCA type=user delegating to core's selectSingle rendering - same trick as
+// TCA type=none delegating to core's selectSingle rendering - same trick as
 // VirtualCheckboxElement: DefaultTcaSchema only auto-creates a database column for
-// TCA type=select (StaticSelectFieldType), never for type=user, so this renders
+// TCA type=select (StaticSelectFieldType), never for type=none, so this renders
 // exactly like a normal single select without ever gaining a real column.
 // AiMetaDataHandlerHook folds the submitted value into tx_ailabel_metadata instead.
 //

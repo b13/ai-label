@@ -53,7 +53,7 @@ final class AddWatermarkFieldsToTca
             'label' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.watermark_position',
             'description' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.watermark_position.description',
             'config' => [
-                'type' => 'user',
+                'type' => 'none',
                 'renderType' => 'aiLabelVirtualSelect',
                 'items' => [
                     ['label' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.watermark_position.inherit', 'value' => ''],
@@ -69,7 +69,7 @@ final class AddWatermarkFieldsToTca
             'label' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.watermark_color',
             'description' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.watermark_color.description',
             'config' => [
-                'type' => 'user',
+                'type' => 'none',
                 'renderType' => 'aiLabelVirtualSelect',
                 'items' => [
                     ['label' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.watermark_color.inherit', 'value' => ''],
@@ -83,7 +83,7 @@ final class AddWatermarkFieldsToTca
             'label' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.watermark_width',
             'description' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.watermark_width.description',
             'config' => [
-                'type' => 'user',
+                'type' => 'none',
                 'renderType' => 'aiLabelVirtualSelect',
                 'items' => [
                     ['label' => 'LLL:EXT:ai_label/Resources/Private/Language/locallang_db.xlf:field.watermark_width.inherit', 'value' => ''],

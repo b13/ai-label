@@ -19,10 +19,10 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 // VirtualSelectElement is the "tx_ailabel_origin" TCA
-// type=user/renderType=aiLabelVirtualSelect counterpart to VirtualCheckboxElement -
+// type=none/renderType=aiLabelVirtualSelect counterpart to VirtualCheckboxElement -
 // it delegates to core's SelectSingleElement rendering. TcaSelectItems (the core
 // provider that normally resolves 'items') only runs for config.type === 'select', so
-// it never touches our type=user field - this proves the plain
+// it never touches our type=none field - this proves the plain
 // ['label' => ..., 'value' => ...] item shape AddAiMetaFieldsToTca provides directly
 // is exactly what SelectSingleElement::render() needs, with no resolution step in
 // between.
@@ -71,7 +71,7 @@ final class VirtualSelectElementTest extends FunctionalTestCase
         self::assertDoesNotMatchRegularExpression('/<option value="1"[^>]*selected="selected"/', $result['html']);
 
         // The items' LLL:... labels must be resolved to actual text - TcaSelectItems
-        // (the core provider that normally does this) never runs for our type=user
+        // (the core provider that normally does this) never runs for our type=none
         // field, see the class docblock. (The field's own top-level label is a
         // separate, generic resolution step this minimal test doesn't reproduce - not
         // what's under test here, so only the <option> texts themselves are checked.)

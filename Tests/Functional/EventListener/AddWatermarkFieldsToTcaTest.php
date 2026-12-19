@@ -40,7 +40,7 @@ final class AddWatermarkFieldsToTcaTest extends FunctionalTestCase
         return [
             'sys_file_metadata' => [
                 'columns' => [
-                    'tx_ailabel_origin' => ['config' => ['type' => 'user']],
+                    'tx_ailabel_origin' => ['config' => ['type' => 'none']],
                 ],
                 'types' => [
                     '0' => ['showitem' => 'title, --div--;AI Metadata, --palette--;;aiLabelMetadata'],

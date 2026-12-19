@@ -32,9 +32,10 @@ and frontend passthrough of the flag data. See `README.md` for the user-facing
   wiki.txt spec, the one piece of that spec that was actually adopted, see "Frontend
   integration" below for what wasn't). `tx_ailabel_reviewed` stays a separate
   boolean-shaped field, untouched by this.
-- `tx_ailabel_origin`/`tx_ailabel_reviewed` are TCA `type=user` fields (never
-  `type=select`/`type=check`, which would make `DefaultTcaSchema` auto-create a real DB
-  column) - `VirtualSelectElement`/`VirtualCheckboxElement` render them exactly like
+- `tx_ailabel_origin`/`tx_ailabel_reviewed` (and the watermark override fields) are TCA
+  `type=none` fields (never `type=select`/`type=check`, which would make `DefaultTcaSchema`
+  auto-create a real DB column, and never `type=user`, which the list module offers in
+  "Show columns" and then SELECTs, crashing with "Unknown column") - `VirtualSelectElement`/`VirtualCheckboxElement` render them exactly like
   `selectSingle`/`checkboxToggle` by extending `SelectSingleElement`/`CheckboxToggleElement`
   directly. `TcaSelectItems` (the core provider that normally resolves a select's `items`
   into the shape `SelectSingleElement::render()` needs) only runs for

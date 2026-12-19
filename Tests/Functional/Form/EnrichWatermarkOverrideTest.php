@@ -39,8 +39,8 @@ final class EnrichWatermarkOverrideTest extends FunctionalTestCase
     private function getProcessedTcaColumns(): array
     {
         return [
-            'tx_ailabel_watermark_position' => ['config' => ['type' => 'user', 'renderType' => 'aiLabelVirtualSelect']],
-            'tx_ailabel_watermark_width' => ['config' => ['type' => 'user', 'renderType' => 'aiLabelVirtualSelect']],
+            'tx_ailabel_watermark_position' => ['config' => ['type' => 'none', 'renderType' => 'aiLabelVirtualSelect']],
+            'tx_ailabel_watermark_width' => ['config' => ['type' => 'none', 'renderType' => 'aiLabelVirtualSelect']],
             'tx_ailabel_watermark' => ['config' => ['type' => 'json', 'nullable' => true, 'default' => null]],
         ];
     }
